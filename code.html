@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;800&amp;family=JetBrains+Mono:wght@400;500&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-primary": "#313030",
+                      "surface-container-high": "#2b2a2a",
+                      "on-surface": "#e5e2e1",
+                      "primary-fixed-dim": "#c9c6c5",
+                      "primary-fixed": "#e5e2e1",
+                      "error": "#ffb4ab",
+                      "primary": "#c9c6c5",
+                      "inverse-surface": "#e5e2e1",
+                      "secondary-container": "#474746",
+                      "on-tertiary": "#32302f",
+                      "tertiary-fixed": "#e6e1df",
+                      "secondary-fixed-dim": "#c8c6c5",
+                      "surface-container": "#201f1f",
+                      "on-tertiary-fixed-variant": "#484645",
+                      "inverse-on-surface": "#313030",
+                      "surface-container-low": "#1c1b1b",
+                      "on-error-container": "#ffdad6",
+                      "on-primary-fixed-variant": "#474646",
+                      "surface-container-lowest": "#0e0e0e",
+                      "on-secondary-fixed": "#1b1c1c",
+                      "tertiary-fixed-dim": "#cac6c3",
+                      "on-secondary-fixed-variant": "#474746",
+                      "on-tertiary-container": "#7d7a78",
+                      "secondary": "#c8c6c5",
+                      "outline-variant": "#444748",
+                      "surface-variant": "#353434",
+                      "on-primary-container": "#7c7a7a",
+                      "surface-dim": "#141313",
+                      "surface-bright": "#3a3939",
+                      "on-secondary": "#303030",
+                      "surface": "#141313",
+                      "secondary-fixed": "#e4e2e1",
+                      "primary-container": "#0d0d0d",
+                      "error-container": "#93000a",
+                      "on-secondary-container": "#b6b5b4",
+                      "on-primary-fixed": "#1c1b1b",
+                      "on-tertiary-fixed": "#1d1b1a",
+                      "on-error": "#690005",
+                      "outline": "#8e9192",
+                      "on-surface-variant": "#c4c7c7",
+                      "tertiary-container": "#0e0d0c",
+                      "tertiary": "#cac6c3",
+                      "surface-container-highest": "#353434",
+                      "background": "#141313",
+                      "on-background": "#e5e2e1",
+                      "surface-tint": "#c9c6c5",
+                      "inverse-primary": "#5f5e5e",
+                      "accent-fuchsia": "#FF0080"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "gutter": "24px",
+                      "columns": "12",
+                      "max-width": "1280px",
+                      "md": "32px",
+                      "base": "8px",
+                      "sm": "16px",
+                      "xs": "4px",
+                      "xl": "128px",
+                      "lg": "64px"
+              },
+              "fontFamily": {
+                      "headline-lg": ["Montserrat"],
+                      "body-md": ["JetBrains Mono"],
+                      "display-2xl": ["Montserrat"],
+                      "headline-lg-mobile": ["Montserrat"],
+                      "body-lg": ["JetBrains Mono"],
+                      "label-caps": ["JetBrains Mono"],
+                      "headline-md": ["Montserrat"],
+                      "cta": ["Montserrat"],
+                      "display-2xl-mobile": ["Montserrat"]
+              },
+              "fontSize": {
+                      "headline-lg": ["40px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "800"}],
+                      "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "display-2xl": ["80px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                      "headline-lg-mobile": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "800"}],
+                      "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "label-caps": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "500"}],
+                      "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "800"}],
+                      "cta": ["14px", {"lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "800"}],
+                      "display-2xl-mobile": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .fuchsia-underline {
+            position: relative;
+        }
+        .fuchsia-underline::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 48px;
+            height: 4px;
+            background-color: #FF0080;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #0D0D0D;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #FF0080;
+        }
+    </style>
+</head>
+<body class="bg-surface-container-lowest text-on-surface font-body-md selection:bg-accent-fuchsia selection:text-surface-container-lowest">
+<!-- TopNavBar -->
+<nav class="fixed top-0 left-0 right-0 z-50 bg-surface-container-lowest border-b border-outline-variant">
+<div class="flex justify-between items-center h-[72px] px-lg w-full max-w-max-width mx-auto">
+<span class="font-headline-md text-headline-md font-extrabold text-on-surface tracking-tighter">ÉLITEMISIÓM.</span>
+<div class="hidden md:flex items-center gap-md">
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-all duration-300 active:scale-95" href="#metodo">MÉTODO</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-all duration-300 active:scale-95" href="#credenciales">CREDENCIALES</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-all duration-300 active:scale-95" href="#evidencia">EVIDENCIA</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-all duration-300 active:scale-95" href="#seleccion">SELECCIÓN</a>
+</div>
+<button class="px-sm py-xs border-2 border-primary text-primary font-cta text-cta uppercase hover:border-accent-fuchsia hover:text-accent-fuchsia transition-all duration-300 active:scale-95">
+                JOIN THE MISSION
+            </button>
+</div>
+</nav>
+<!-- Hero Section -->
+<section class="relative min-h-screen flex items-center pt-[72px] px-sm md:px-lg overflow-hidden bg-surface-container-lowest">
+<div class="absolute inset-0 z-0 opacity-40">
+<img class="w-full h-full object-cover grayscale" data-alt="A powerful cinematic shot of a professional athlete performing a heavy deadlift in a dimly lit, high-end private gym. The lighting is dramatic and high-contrast, catching the definition of every muscle against deep obsidian shadows. The atmosphere is intense and disciplined, reflecting a peak performance environment with sharp edges and minimal distractions. The color grade is monochromatic with subtle deep black tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDEWV5ErLVmJCLErKMCItz3lQD4_lHePxU_boema98UQYj_tqe0xbR8-638n_k43dd5KohSdD4CPu8ovmD_m7OBhBYb-TZoxhOczLF_X4LP3NAWVyubDmtdFlV5pVIIk-4e_ixhL7DP_ZUd8_wE9NM9a5wVEn3hRhxDdvSP-nefGQOcoHbyAtGTCFcxo7NGgZ5JpW51trg7PYhRqwLa1UhjhuD6woJS5HA5fsFpwOkGgQidihlREz82SKJfCHWe9CNIOffYFLHBeqyL"/>
+</div>
+<div class="absolute inset-0 bg-gradient-to-r from-surface-container-lowest via-surface-container-lowest/80 to-transparent z-10"></div>
+<div class="relative z-20 max-w-max-width mx-auto w-full">
+<div class="max-w-3xl">
+<span class="font-label-caps text-label-caps text-accent-fuchsia mb-sm block">PROGRAMA DE ALTO RENDIMIENTO</span>
+<h1 class="font-display-2xl text-display-2xl-mobile md:text-display-2xl text-on-surface mb-md">
+                    ÉLITE.<br/>
+<span class="text-primary-fixed-dim">TU MENTE ES EL OBSTÁCULO.</span>
+</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-lg max-w-xl">
+                    No es fitness. No es coaching. Es una reingeniería biológica y psicológica para el 1% que exige la excelencia absoluta en cada faceta de su existencia.
+                </p>
+<div class="flex flex-col sm:flex-row gap-sm">
+<a class="bg-accent-fuchsia text-surface-container-lowest px-lg py-md font-cta text-cta text-center hover:bg-primary transition-all duration-300 active:scale-95" href="#seleccion">
+                        COMENZAR SELECCIÓN
+                    </a>
+</div>
+</div>
+</div>
+</section>
+<!-- Credenciales Section -->
+<section class="py-xl px-sm md:px-lg bg-surface-container-lowest border-b border-outline-variant" id="credenciales">
+<div class="max-w-max-width mx-auto grid grid-cols-1 md:grid-cols-12 gap-lg items-center">
+<div class="md:col-span-5">
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg mb-md fuchsia-underline">CREDENCIALES.</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-md">
+                    La disciplina no es negociable. Nuestro sistema se basa en protocolos validados por la ciencia del rendimiento humano y la psicología de élite.
+                </p>
+<p class="font-body-md text-body-md text-on-surface-variant italic">
+                    "La mediocridad es una decisión. La excelencia es un proceso."
+                </p>
+</div>
+<div class="md:col-span-7 grid grid-cols-2 gap-sm">
+<div class="bg-surface-container border border-outline-variant p-md">
+<span class="font-display-2xl text-headline-lg text-accent-fuchsia block mb-xs">100%</span>
+<span class="font-label-caps text-label-caps text-on-surface uppercase">Base científica</span>
+</div>
+<div class="bg-surface-container border border-outline-variant p-md">
+<span class="font-display-2xl text-headline-lg text-accent-fuchsia block mb-xs">1:1</span>
+<span class="font-label-caps text-label-caps text-on-surface uppercase">Solo individual</span>
+</div>
+<div class="bg-surface-container border border-outline-variant p-md">
+<span class="font-display-2xl text-headline-lg text-accent-fuchsia block mb-xs">12WK</span>
+<span class="font-label-caps text-label-caps text-on-surface uppercase">Protocolo mínimo</span>
+</div>
+<div class="bg-surface-container border border-outline-variant p-md">
+<span class="font-display-2xl text-headline-lg text-accent-fuchsia block mb-xs">#1</span>
+<span class="font-label-caps text-label-caps text-on-surface uppercase">Nacional 2025</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Metodo Section -->
+<section class="py-xl px-sm md:px-lg bg-surface-container-low" id="metodo">
+<div class="max-w-max-width mx-auto">
+<div class="flex flex-col md:flex-row justify-between items-end mb-lg gap-sm">
+<div>
+<span class="font-label-caps text-label-caps text-accent-fuchsia block mb-xs uppercase">SISTEMA PROPIETARIO</span>
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg fuchsia-underline">MÉTODO.</h2>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md">
+                    Un viaje lineal hacia la supremacía física y mental dividido en tres fases críticas de transformación.
+                </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-sm">
+<!-- Card 1 -->
+<div class="bg-surface-container border border-outline-variant p-md hover:border-accent-fuchsia transition-all duration-300 group">
+<span class="font-label-caps text-label-caps text-on-surface-variant block mb-md group-hover:text-accent-fuchsia">FASE 01</span>
+<h3 class="font-headline-md text-headline-md mb-sm">Diagnóstico</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-md">
+                        Evaluación biométrica y psicológica exhaustiva. Identificamos las fugas de energía y los sesgos que limitan tu techo de rendimiento.
+                    </p>
+<div class="w-full h-1 bg-outline-variant mt-auto">
+<div class="w-1/3 h-full bg-accent-fuchsia"></div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container border border-outline-variant p-md border-t-2 border-t-accent-fuchsia">
+<span class="font-label-caps text-label-caps text-accent-fuchsia block mb-md uppercase">ACTIVE PHASE</span>
+<h3 class="font-headline-md text-headline-md mb-sm">Reprogramación</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-md">
+                        Intervención en hábitos, nutrición avanzada y entrenamiento de fuerza neurológica. Reconstruimos tu base operativa desde el ADN.
+                    </p>
+<div class="w-full h-1 bg-outline-variant mt-auto">
+<div class="w-2/3 h-full bg-accent-fuchsia"></div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container border border-outline-variant p-md hover:border-accent-fuchsia transition-all duration-300 group">
+<span class="font-label-caps text-label-caps text-on-surface-variant block mb-md group-hover:text-accent-fuchsia uppercase">FASE 03</span>
+<h3 class="font-headline-md text-headline-md mb-sm">Rendimiento</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-md">
+                        Optimización final y escalado. Implementación de protocolos de biohacking y gestión de estrés para mantener el pico de forma indefinidamente.
+                    </p>
+<div class="w-full h-1 bg-outline-variant mt-auto">
+<div class="w-full h-full bg-accent-fuchsia"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Evidencia Section -->
+<section class="py-xl px-sm md:px-lg bg-surface-container-lowest overflow-hidden" id="evidencia">
+<div class="max-w-max-width mx-auto">
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg mb-lg fuchsia-underline">EVIDENCIA.</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<!-- Testimonial 1 -->
+<div class="bg-surface-container border-l-4 border-accent-fuchsia p-md flex flex-col justify-between">
+<div>
+<span class="material-symbols-outlined text-accent-fuchsia mb-sm">format_quote</span>
+<p class="font-body-lg text-body-lg text-on-surface italic mb-lg">
+                            "ÉliteMisión no es un entrenamiento, es un despertar. Mi capacidad de enfoque en la empresa aumentó un 40% mientras mi composición física alcanzó niveles que no creía posibles a los 45 años."
+                        </p>
+</div>
+<div class="flex items-center gap-sm">
+<div class="w-12 h-12 rounded-full overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover grayscale" data-alt="Close-up professional portrait of a high-level male executive in his mid-40s with a sharp jawline and focused expression. The lighting is high-contrast and dramatic, emphasizing confidence and mental clarity. Background is a dark, minimalist obsidian office setting. The overall style is modern, professional, and sophisticated, consistent with a premium brand aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCnIcGK314kNZwNOtelOCyDXqYTzBo2ruEubr9AHK4xucKjqu-RuLT9kiMGmtSE0FoBlaGFBPXGethQCBelMucTiPjzVTt1vD_DQE1QBbX3B8zaH7WDSmdK6i_wpO8lUjz-2Y0EkBJFrtqoQNccUOVga1qgpBWkFCWloJ_ClaAnzaGfxfDstMlzZ9Suq67dL0j_vwMiX8Y9-DPcLDHcB1hekBitUpkjO6RsZbXepyDJjvvb1xix2w0qv9CbNrYIIIHKT8g_GJcbkawr"/>
+</div>
+<div>
+<p class="font-cta text-cta text-on-surface uppercase">Marcos R.</p>
+<p class="font-label-caps text-label-caps text-on-surface-variant uppercase">CEO &amp; Founder</p>
+</div>
+</div>
+</div>
+<!-- Testimonial 2 -->
+<div class="bg-surface-container border-l-4 border-accent-fuchsia p-md flex flex-col justify-between">
+<div>
+<span class="material-symbols-outlined text-accent-fuchsia mb-sm">format_quote</span>
+<p class="font-body-lg text-body-lg text-on-surface italic mb-lg">
+                            "El protocolo de 12 semanas es brutalmente honesto. No hay atajos. Si buscas que te digan lo que quieres oír, busca en otro lado. Si buscas resultados irrefutables, este es el lugar."
+                        </p>
+</div>
+<div class="flex items-center gap-sm">
+<div class="w-12 h-12 rounded-full overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover grayscale" data-alt="Professional studio portrait of a determined female high-achiever with an intense and disciplined gaze. She has a clean, minimalist aesthetic with subtle athletic undertones. The lighting is sharp, creating deep shadows and bright highlights on her face to represent resilience and strength. The background is a solid deep anthracite color, maintaining the obsidian theme." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBPZM2eA9S7zXqkIhKehWqVE3Z2zVF2WG6F8qd-8L8LFxIRQfmE04k6wBIcaOPiC3KWgjRx1Sqf32gwncGIWQyTCzuYEGbtr04QOtzaHQTztRZ52_MdiSs7wbNKGPlF1dusHNTqRq6twAUmfA5tlJPj0onyUew3DdiWuutWYvwmfRHfQ88YVajRii6TZ-nZv8-Ac52mNJSsRiumln8Ppf3hJMigcyKBq_qkI2cjNvIOmqeAY3arc_UPQi0mQoQiz873X94xJkhu69sZ"/>
+</div>
+<div>
+<p class="font-cta text-cta text-on-surface uppercase">Elena V.</p>
+<p class="font-label-caps text-label-caps text-on-surface-variant uppercase">Atleta de Alto Rendimiento</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Seleccion Section -->
+<section class="py-xl px-sm md:px-lg bg-surface-container-high relative" id="seleccion">
+<div class="absolute inset-0 z-0 opacity-5 pointer-events-none overflow-hidden">
+<span class="text-[20rem] font-extrabold text-on-surface select-none absolute -bottom-20 -right-20">ÉLITE</span>
+</div>
+<div class="max-w-3xl mx-auto relative z-10">
+<div class="text-center mb-lg">
+<span class="font-label-caps text-label-caps text-accent-fuchsia block mb-xs uppercase">PROCESO DE ADMISIÓN</span>
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg mb-sm">SELECCIÓN.</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                    No aceptamos a todos. Solo trabajamos con individuos que demuestran un compromiso inquebrantable. Completa el formulario para evaluar tu perfil.
+                </p>
+</div>
+<form class="space-y-md">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<div class="flex flex-col gap-xs">
+<label class="font-label-caps text-label-caps text-on-surface-variant uppercase">Nombre Completo</label>
+<input class="bg-surface-container-lowest border border-outline-variant focus:border-b-accent-fuchsia focus:border-b-2 focus:ring-0 text-on-surface p-sm font-body-md transition-all" placeholder="EJ. VICTOR KRAVITZ" type="text"/>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="font-label-caps text-label-caps text-on-surface-variant uppercase">Email Profesional</label>
+<input class="bg-surface-container-lowest border border-outline-variant focus:border-b-accent-fuchsia focus:border-b-2 focus:ring-0 text-on-surface p-sm font-body-md transition-all" placeholder="EJ. V@MISSION.COM" type="email"/>
+</div>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="font-label-caps text-label-caps text-on-surface-variant uppercase">Objetivo Principal</label>
+<select class="bg-surface-container-lowest border border-outline-variant focus:border-b-accent-fuchsia focus:border-b-2 focus:ring-0 text-on-surface p-sm font-body-md appearance-none">
+<option>OPTIMIZACIÓN COGNITIVA &amp; PERFORMANCE</option>
+<option>RECOMPOSICIÓN FÍSICA RADICAL</option>
+<option>GESTIÓN DE ESTRÉS DE ALTO NIVEL</option>
+<option>PROTOCOLOS DE LONGEVIDAD</option>
+</select>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="font-label-caps text-label-caps text-on-surface-variant uppercase">Historial de Entrenamiento (Resumen)</label>
+<textarea class="bg-surface-container-lowest border border-outline-variant focus:border-b-accent-fuchsia focus:border-b-2 focus:ring-0 text-on-surface p-sm font-body-md transition-all" placeholder="DESCRIBE TU EXPERIENCIA PREVIA..." rows="3"></textarea>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="font-label-caps text-label-caps text-on-surface-variant uppercase">Compromiso Horario Semanal</label>
+<div class="flex gap-md">
+<label class="flex items-center gap-xs cursor-pointer">
+<input class="text-accent-fuchsia focus:ring-accent-fuchsia bg-surface-container-lowest" name="hours" type="radio"/>
+<span class="font-label-caps text-label-caps">4-6 HORAS</span>
+</label>
+<label class="flex items-center gap-xs cursor-pointer">
+<input class="text-accent-fuchsia focus:ring-accent-fuchsia bg-surface-container-lowest" name="hours" type="radio"/>
+<span class="font-label-caps text-label-caps">7-10 HORAS</span>
+</label>
+<label class="flex items-center gap-xs cursor-pointer">
+<input class="text-accent-fuchsia focus:ring-accent-fuchsia bg-surface-container-lowest" name="hours" type="radio"/>
+<span class="font-label-caps text-label-caps">10+ HORAS</span>
+</label>
+</div>
+</div>
+<button class="w-full border-2 border-primary text-primary hover:border-accent-fuchsia hover:text-accent-fuchsia py-md font-cta text-cta uppercase transition-all duration-300 active:scale-95" type="submit">
+                    ENVIAR SOLICITUD DE ADMISIÓN
+                </button>
+</form>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest border-t border-outline-variant">
+<div class="flex flex-col md:flex-row justify-between items-center py-lg px-lg w-full max-w-max-width mx-auto gap-md">
+<div class="flex flex-col items-center md:items-start gap-xs">
+<span class="font-headline-md text-headline-md font-extrabold text-on-surface uppercase">ÉLITEMISIÓN.</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">© 2024 ÉLITEMISIÓM. ALL RIGHTS RESERVED.</span>
+</div>
+<div class="flex gap-md">
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-accent-fuchsia transition-colors duration-300 uppercase" href="#">INSTAGRAM</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-accent-fuchsia transition-colors duration-300 uppercase" href="#">PRIVACY</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-accent-fuchsia transition-colors duration-300 uppercase" href="#">TERMS</a>
+</div>
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 border border-outline-variant flex items-center justify-center group hover:border-accent-fuchsia transition-all cursor-pointer">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-accent-fuchsia">shield</span>
+</div>
+<div class="w-10 h-10 border border-outline-variant flex items-center justify-center group hover:border-accent-fuchsia transition-all cursor-pointer">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-accent-fuchsia">bolt</span>
+</div>
+</div>
+</div>
+</footer>
+</body></html>

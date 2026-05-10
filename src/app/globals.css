@@ -1,0 +1,100 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --obsidian: #0D0D0D;
+  --anthracite: #2A2A2A;
+  --platinum: #F2F2F2;
+  --fuchsia: #B3005E;
+  --slate: #8E8E8E;
+  --border-low: rgba(242, 242, 242, 0.05);
+}
+
+@layer base {
+  body {
+    @apply bg-obsidian text-platinum font-mono;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-montserrat font-extrabold tracking-tighter uppercase;
+  }
+
+  h2 {
+    @apply text-[clamp(28px,6vw,40px)] mb-12 relative inline-block;
+  }
+}
+
+@layer components {
+  .container-wide {
+    @apply max-w-[1440px] mx-auto;
+  }
+
+  .section-padding {
+    @apply py-[120px] px-sm md:px-lg;
+  }
+
+  .btn-primary {
+    @apply bg-fuchsia text-obsidian font-montserrat font-extrabold text-sm uppercase tracking-widest px-10 py-4 hover:bg-platinum transition-all duration-300;
+  }
+
+  .btn-ghost {
+    @apply border border-fuchsia text-fuchsia font-montserrat font-extrabold text-sm uppercase tracking-widest px-10 py-4 hover:bg-fuchsia hover:text-obsidian transition-all duration-300;
+  }
+
+  .fuchsia-line::after {
+    content: "";
+    @apply absolute -bottom-2 left-0 w-12 h-1 bg-fuchsia;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0D0D0D;
+}
+::-webkit-scrollbar-thumb {
+  background: #2A2A2A;
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #F2F2F2;
+}
+
+/* Horizontal Scroll Utilities */
+.scroll-row {
+  display: flex;
+  flex-direction: row;
+  overflow-x: auto;
+  gap: 24px;
+  padding-bottom: 16px;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.scroll-row::-webkit-scrollbar { display: none; }
+.scroll-item {
+  flex: 0 0 340px;
+  scroll-snap-align: start;
+}
+
+@media (max-width: 768px) {
+  .scroll-item {
+    flex: 0 0 85vw;
+  }
+  .scroll-item-evidence {
+    flex: 0 0 90vw;
+  }
+}
+
+/* Ensure no browser defaults */
+* {
+  @apply border-0 m-0 p-0 box-border;
+}
+
+input, select, textarea, button {
+  @apply font-[inherit] outline-none;
+}
